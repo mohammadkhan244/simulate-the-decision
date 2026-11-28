@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta name="description" content="Free online sessions for engineers, product managers, and designers. Practice one decision skill, write a short scene, and talk about what you noticed."/>
+<meta name="description" content="Free one-hour live sessions where you test a big choice before you make it. Pick one decision — a new job, a business, a goal — and leave with two written versions of your life and one next step."/>
 <title>Free Webinars | Mohammad Khan</title>
 <meta property="og:title" content="Free Webinars | Mohammad Khan"/>
-<meta property="og:description" content="Free online sessions for engineers, product managers, and designers. Practice one decision skill, write a short scene, and talk about what you noticed."/>
+<meta property="og:description" content="Free one-hour live sessions where you test a big choice before you make it. Pick one decision — a new job, a business, a goal — and leave with two written versions of your life and one next step."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
@@ -65,6 +65,11 @@ button:disabled{cursor:not-allowed;opacity:.48}
 .webinar-hero h1{max-width:700px;margin-bottom:28px}
 .webinar-intro{font-size:18px;line-height:1.8;color:#babab5;max-width:580px}
 .webinar-intro p+p{margin-top:16px}
+.webinar-lede{font-size:22px;line-height:1.55;color:var(--ink)}
+.webinar-outcome-label{margin-top:30px;font-weight:700;color:var(--ink)}
+.webinar-outcomes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.webinar-outcomes li{position:relative;padding-left:26px;font-size:17px;line-height:1.6;color:#babab5;max-width:none}
+.webinar-outcomes li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border:1.5px solid var(--ruby);transform:rotate(45deg)}
 
 /* Calendar */
 .calendar-section{border-top:1px solid var(--line);padding:56px 0 64px}
@@ -112,6 +117,7 @@ button:disabled{cursor:not-allowed;opacity:.48}
   .site-nav-links a{width:100%;padding:12px 16px;font-size:12px;letter-spacing:1.2px}
   .nav[data-open] .site-nav-links{display:flex}
   .webinar-hero{padding:44px 0 40px}
+  .webinar-lede{font-size:19px}
   .testimonial-slide{padding:22px}
   .testimonial-slide blockquote{font-size:18px}
   .testimonial-slide blockquote .quote-full{font-size:18px}
@@ -147,12 +153,19 @@ button:disabled{cursor:not-allowed;opacity:.48}
 <main class="wrap" id="main">
 
   <section class="webinar-hero">
-    <p class="label">Free sessions · online</p>
-    <h1>Practice one decision skill.<br>Then talk about what you found.</h1>
+    <p class="label">Free live session · Online · 1 hour</p>
+    <h1>Test a big choice before you make it.</h1>
     <div class="webinar-intro">
-      <p>Every few weeks, I run a free live session online. It is open to engineers, product managers, and designers.</p>
-      <p>In each session, you write a short scene. You imagine a working day after a decision your team might make. Then the group shares what they noticed.</p>
-      <p>No fee. No sign-up. Just show up and try it.</p>
+      <p class="webinar-lede">Picking a goal is easy. Living with it is harder.</p>
+      <p>In each session, you pick one choice, like a new job, a business, or a goal for next year.</p>
+      <p>Each session covers a different topic. No writing experience needed. Nobody has to read aloud.</p>
+      <p class="webinar-outcome-label">You leave with:</p>
+      <ul class="webinar-outcomes">
+        <li>Two written versions of your life</li>
+        <li>Notes on what the choice might change</li>
+        <li>Questions about what it would cost</li>
+        <li>One next step</li>
+      </ul>
     </div>
   </section>
 
