@@ -35,7 +35,7 @@ describe("Webinars page testimonials", () => {
 
   it("adds Jasmine Ibrahim's quote word for word with a 48px portrait", () => {
     expect(webinarsHtml).toContain(
-      "These sessions are a great way to get this muscle developed. The emphasis is on the imagination, not the writing.",
+      "The emphasis is on the imagination, not the writing. These sessions are a great way to get this muscle developed.",
     );
     expect(webinarsHtml).toContain("Founder, WithJasmine LLC");
     expect(webinarsHtml).toContain('alt="Jasmine Ibrahim" width="48" height="48"');
