@@ -11,7 +11,8 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain("Skipper Chong Warson");
     expect(webinarsHtml).toContain("Jasmine Ibrahim");
     // Matches both plain cards and the new ones carrying a size modifier class.
-    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(5);
+    // Jasmine's short quote is shown twice: above the calendar and below it.
+    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(6);
     // Full quotes start collapsed behind Read more, not visible in the wall.
     expect(webinarsHtml).toContain('<span class="quote-full" hidden>');
   });
@@ -40,15 +41,27 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain('alt="Jasmine Ibrahim" width="48" height="48"');
   });
 
-  it("puts the two short quotes above the calendar and leaves the others below it", () => {
+  it("shows the short quotes above the calendar and the longer ones below it", () => {
     const calendarAt = webinarsHtml.indexOf('<section class="calendar-section"');
     expect(calendarAt).toBeGreaterThan(-1);
-    for (const name of ["Sheli Francis", "Skipper Chong Warson"]) {
-      expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeLessThan(calendarAt);
+    const above = (name: string) =>
+      webinarsHtml.slice(0, calendarAt).split(`aria-label="${name}"`).length - 1;
+    const below = (name: string) =>
+      webinarsHtml.slice(calendarAt).split(`aria-label="${name}"`).length - 1;
+    // The row above the calendar holds the three short quotes.
+    expect(
+      webinarsHtml
+        .slice(webinarsHtml.indexOf('id="webinar-quotes-top"'), calendarAt)
+        .match(/<figure class="testimonial-slide/g),
+    ).toHaveLength(3);
+    for (const name of ["Sheli Francis", "Skipper Chong Warson", "Jasmine Ibrahim"]) {
+      expect(above(name)).toBe(1);
     }
-    for (const name of ["Sandra Macele", "Greg Parker", "Jasmine Ibrahim"]) {
-      expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeGreaterThan(calendarAt);
+    for (const name of ["Sandra Macele", "Greg Parker"]) {
+      expect(below(name)).toBe(1);
     }
+    // Jasmine's quote is short, so it also sits above the calendar with the others.
+    expect(below("Jasmine Ibrahim")).toBe(1);
   });
 
   it("never forces horizontal scroll at 360px", () => {
