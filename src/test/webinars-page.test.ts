@@ -7,9 +7,34 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain('class="testimonial-wall"');
     expect(webinarsHtml).toContain("Sandra Macele");
     expect(webinarsHtml).toContain("Greg Parker");
-    expect(webinarsHtml.match(/<figure class="testimonial-slide"/g)).toHaveLength(2);
+    expect(webinarsHtml).toContain("Sheli Francis");
+    expect(webinarsHtml).toContain("Skipper Chong Warson");
+    // Matches both plain cards and the new ones carrying a size modifier class.
+    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(4);
     // Full quotes start collapsed behind Read more, not visible in the wall.
     expect(webinarsHtml).toContain('<span class="quote-full" hidden>');
+  });
+
+  it("adds the two new quotes word for word, with a 48px portrait each", () => {
+    expect(webinarsHtml).toContain(
+      "The workshop creates space for you to write before you've worked everything out - which, for someone who analyses everything, is quite an achievement.",
+    );
+    expect(webinarsHtml).toContain(
+      "A low-pressure way to write a short story/snippet and see where your imagination takes you, being a writer isn't required",
+    );
+    expect(webinarsHtml).toContain("Founder of Inner Echo | Voice &amp; Emotion Interpretation");
+    expect(webinarsHtml).toContain("Strategist + designer");
+    for (const name of ["Sheli Francis", "Skipper Chong Warson"]) {
+      expect(webinarsHtml).toContain(`alt="${name}" width="48" height="48"`);
+    }
+    // The 48px size is scoped to the new cards, so the earlier 56px portraits stay as they were.
+    expect(webinarsHtml).toContain(".testimonial-slide--sm cite img{width:48px;height:48px}");
+  });
+
+  it("never forces horizontal scroll at 360px", () => {
+    // A 320px minimum track would overflow a 360px phone once page padding is taken off.
+    expect(webinarsHtml).toContain("minmax(min(100%,320px),1fr)");
+    expect(webinarsHtml).not.toContain("minmax(320px,1fr)");
   });
 
   it("keeps no carousel machinery behind", () => {
