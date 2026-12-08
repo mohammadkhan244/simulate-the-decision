@@ -31,6 +31,17 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain(".testimonial-slide--sm cite img{width:48px;height:48px}");
   });
 
+  it("puts the two short quotes above the calendar and leaves the long ones below it", () => {
+    const calendarAt = webinarsHtml.indexOf('<section class="calendar-section"');
+    expect(calendarAt).toBeGreaterThan(-1);
+    for (const name of ["Sheli Francis", "Skipper Chong Warson"]) {
+      expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeLessThan(calendarAt);
+    }
+    for (const name of ["Sandra Macele", "Greg Parker"]) {
+      expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeGreaterThan(calendarAt);
+    }
+  });
+
   it("never forces horizontal scroll at 360px", () => {
     // A 320px minimum track would overflow a 360px phone once page padding is taken off.
     expect(webinarsHtml).toContain("minmax(min(100%,320px),1fr)");
