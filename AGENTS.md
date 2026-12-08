@@ -14,4 +14,4 @@
 - Embedded images/fonts were extracted unchanged to Lovable Assets (`src/assets/site/*.asset.json`); interactive SVGs stay inline.
 - Form submissions go to plain JSON POST routes `/api/public/enquiry` and `/api/public/exercise`, which write to fixed Notion data sources via the Notion connector gateway (server-only).
 - Duplicate protection uses `submission_receipts` (IDs/status/page IDs only, never answers) with an atomic claim + Notion reconcile on retry; rate limiting uses the shared `rate_limits` table.
-- Webinar testimonials are a static grid wall (no auto-scroll); each card's Read more opens the full quote in place.
+- Webinar short testimonials loop in a CSS-animated track with an inert duplicate, pause controls and a reduced-motion grid fallback; the lower wall stays static with in-place Read more to preserve long-quote readability.
