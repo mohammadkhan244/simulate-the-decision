@@ -9,8 +9,9 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain("Greg Parker");
     expect(webinarsHtml).toContain("Sheli Francis");
     expect(webinarsHtml).toContain("Skipper Chong Warson");
+    expect(webinarsHtml).toContain("Jasmine Ibrahim");
     // Matches both plain cards and the new ones carrying a size modifier class.
-    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(4);
+    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(5);
     // Full quotes start collapsed behind Read more, not visible in the wall.
     expect(webinarsHtml).toContain('<span class="quote-full" hidden>');
   });
@@ -31,13 +32,21 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain(".testimonial-slide--sm cite img{width:48px;height:48px}");
   });
 
-  it("puts the two short quotes above the calendar and leaves the long ones below it", () => {
+  it("adds Jasmine Ibrahim's quote word for word with a 48px portrait", () => {
+    expect(webinarsHtml).toContain(
+      "These sessions are a great way to get this muscle developed. The emphasis is on the imagination, not the writing.",
+    );
+    expect(webinarsHtml).toContain("Founder, WithJasmine LLC");
+    expect(webinarsHtml).toContain('alt="Jasmine Ibrahim" width="48" height="48"');
+  });
+
+  it("puts the two short quotes above the calendar and leaves the others below it", () => {
     const calendarAt = webinarsHtml.indexOf('<section class="calendar-section"');
     expect(calendarAt).toBeGreaterThan(-1);
     for (const name of ["Sheli Francis", "Skipper Chong Warson"]) {
       expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeLessThan(calendarAt);
     }
-    for (const name of ["Sandra Macele", "Greg Parker"]) {
+    for (const name of ["Sandra Macele", "Greg Parker", "Jasmine Ibrahim"]) {
       expect(webinarsHtml.indexOf(`aria-label="${name}"`)).toBeGreaterThan(calendarAt);
     }
   });
