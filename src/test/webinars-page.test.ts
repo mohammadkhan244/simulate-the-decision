@@ -12,7 +12,7 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain("Jasmine Ibrahim");
     // Matches both plain cards and the new ones carrying a size modifier class.
     // Jasmine's short quote is shown twice: above the calendar and below it.
-    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(6);
+    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(7);
     // Full quotes start collapsed behind Read more, not visible in the wall.
     expect(webinarsHtml).toContain('<span class="quote-full" hidden>');
   });
@@ -62,6 +62,24 @@ describe("Webinars page testimonials", () => {
     }
     // Jasmine's quote is short, so it also sits above the calendar with the others.
     expect(below("Jasmine Ibrahim")).toBe(1);
+  });
+
+  it("adds Johne Cook's quote word for word with sage initials instead of a photo", () => {
+    expect(webinarsHtml).toContain(
+      "It's not another session arguing for or against AI. Mo has you write your way into the question, and your story answers it more honestly than your opinions would. I came out knowing exactly where my line is.",
+    );
+    expect(webinarsHtml).toContain("Novelist");
+    expect(webinarsHtml).toContain(
+      '<span class="testimonial-initials" aria-hidden="true">JC</span>',
+    );
+    expect(webinarsHtml).toContain("--testimonial-initials-bg:#afbeb1");
+    expect(webinarsHtml).toContain("--testimonial-initials-ink:#0c1012");
+    // No portrait for this card: the initials stand in for one.
+    expect(webinarsHtml).not.toContain('alt="Johne Cook"');
+    // He is added after the existing cards, in the wall below the calendar only.
+    const calendarAt = webinarsHtml.indexOf('<section class="calendar-section"');
+    expect(webinarsHtml.slice(0, calendarAt).split('aria-label="Johne Cook"').length - 1).toBe(0);
+    expect(webinarsHtml.slice(calendarAt).split('aria-label="Johne Cook"').length - 1).toBe(1);
   });
 
   it("never forces horizontal scroll at 360px", () => {
