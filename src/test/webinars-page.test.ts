@@ -11,8 +11,8 @@ describe("Webinars page testimonials", () => {
     expect(webinarsHtml).toContain("Skipper Chong Warson");
     expect(webinarsHtml).toContain("Jasmine Ibrahim");
     // Matches both plain cards and the new ones carrying a size modifier class.
-    // Jasmine's short quote is shown twice: above the calendar and below it.
-    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(7);
+    // Jasmine's and Johne's short quotes are shown twice: above the calendar and below it.
+    expect(webinarsHtml.match(/<figure class="testimonial-slide/g)).toHaveLength(8);
     // Full quotes start collapsed behind Read more, not visible in the wall.
     expect(webinarsHtml).toContain('<span class="quote-full" hidden>');
   });
@@ -48,37 +48,34 @@ describe("Webinars page testimonials", () => {
       webinarsHtml.slice(0, calendarAt).split(`aria-label="${name}"`).length - 1;
     const below = (name: string) =>
       webinarsHtml.slice(calendarAt).split(`aria-label="${name}"`).length - 1;
-    // The row above the calendar holds the three short quotes.
+    // The row above the calendar holds the four short quotes.
     expect(
       webinarsHtml
         .slice(webinarsHtml.indexOf('id="webinar-quotes-top"'), calendarAt)
         .match(/<figure class="testimonial-slide/g),
-    ).toHaveLength(3);
-    for (const name of ["Sheli Francis", "Skipper Chong Warson", "Jasmine Ibrahim"]) {
+    ).toHaveLength(4);
+    for (const name of ["Sheli Francis", "Skipper Chong Warson", "Jasmine Ibrahim", "Johne Cook"]) {
       expect(above(name)).toBe(1);
     }
     for (const name of ["Sandra Macele", "Greg Parker"]) {
       expect(below(name)).toBe(1);
     }
-    // Jasmine's quote is short, so it also sits above the calendar with the others.
+    // Jasmine's and Johne's quotes are short, so they also sit above the calendar.
     expect(below("Jasmine Ibrahim")).toBe(1);
+    expect(below("Johne Cook")).toBe(1);
   });
 
-  it("adds Johne Cook's quote word for word with sage initials instead of a photo", () => {
+  it("adds Johne Cook's quote word for word with a 48px portrait", () => {
     expect(webinarsHtml).toContain(
       "It's not another session arguing for or against AI. Mo has you write your way into the question, and your story answers it more honestly than your opinions would. I came out knowing exactly where my line is.",
     );
     expect(webinarsHtml).toContain("Novelist");
-    expect(webinarsHtml).toContain(
-      '<span class="testimonial-initials" aria-hidden="true">JC</span>',
-    );
-    expect(webinarsHtml).toContain("--testimonial-initials-bg:#afbeb1");
-    expect(webinarsHtml).toContain("--testimonial-initials-ink:#0c1012");
-    // No portrait for this card: the initials stand in for one.
-    expect(webinarsHtml).not.toContain('alt="Johne Cook"');
-    // He is added after the existing cards, in the wall below the calendar only.
+    expect(webinarsHtml).toContain('alt="Johne Cook" width="48" height="48"');
+    // The photo replaced the initials stand-in, so no initials markup remains.
+    expect(webinarsHtml).not.toContain('class="testimonial-initials"');
+    // His quote is short, so it loops above the calendar and also sits in the lower wall.
     const calendarAt = webinarsHtml.indexOf('<section class="calendar-section"');
-    expect(webinarsHtml.slice(0, calendarAt).split('aria-label="Johne Cook"').length - 1).toBe(0);
+    expect(webinarsHtml.slice(0, calendarAt).split('aria-label="Johne Cook"').length - 1).toBe(1);
     expect(webinarsHtml.slice(calendarAt).split('aria-label="Johne Cook"').length - 1).toBe(1);
   });
 
